@@ -16,3 +16,8 @@ node_modules/
 .codegraph/
 .serena/
 .tokensave/
+
+# Secret env files
+.env
+.env.*
+!.env.example
