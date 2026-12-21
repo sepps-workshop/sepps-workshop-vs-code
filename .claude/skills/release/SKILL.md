@@ -43,7 +43,11 @@ Wait for the user to confirm before proceeding.
 
 ## Bump Version
 
-Edit `package.json`: change `"version"` to the confirmed version string.
+Set the confirmed version in `package.json` and `package-lock.json`. The flag keeps npm from committing and tagging; both happen below.
+
+```bash
+npm version X.Y.Z --no-git-tag-version
+```
 
 ## Update CHANGELOG
 
@@ -68,7 +72,7 @@ The result should look like:
 ## Commit
 
 ```bash
-git add package.json CHANGELOG.md
+git add package.json package-lock.json CHANGELOG.md
 git commit -m "🔖 chore(release): bump to vX.Y.Z
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
