@@ -53,7 +53,6 @@ function buildGeneratedTokenRules(tokens) {
 }
 
 function buildTokenColors(tokens) {
-  const { core_style } = tokens.syntax_tokens;
   const { git } = tokens.workbench_color_roles;
   const rule = (name, scope, role) => ({
     name,
@@ -62,18 +61,6 @@ function buildTokenColors(tokens) {
   });
   return [
     ...buildGeneratedTokenRules(tokens),
-    // The punct rule would dim quotes below their string and lift comment
-    // markers above their comment.
-    rule("String quotes", ["punctuation.definition.string"], "string"),
-    rule("Comment markers", ["punctuation.definition.comment"], {
-      color: "comment",
-      style: core_style.comment,
-    }),
-    rule(
-      "Regex delimiters",
-      ["string.regexp punctuation.definition.string"],
-      "regex",
-    ),
     rule(
       "Template expression delimiter",
       [
@@ -98,6 +85,8 @@ function buildTokenColors(tokens) {
       color: "string",
       style: ["italic", "underline"],
     }),
+    // Docstrings read as comments here, so their quotes must not take the
+    // string slot's punctuation.definition.string.
     rule(
       "Python docstring",
       [

@@ -430,7 +430,8 @@
       "scope": [
         "comment",
         "comment.line",
-        "comment.block"
+        "comment.block",
+        "punctuation.definition.comment"
       ],
       "settings": {
         "foreground": "#9eadc7",
@@ -457,7 +458,8 @@
       "scope": [
         "string",
         "string.quoted",
-        "string.template"
+        "string.template",
+        "punctuation.definition.string"
       ],
       "settings": {
         "foreground": "#f7c29c"
@@ -542,7 +544,8 @@
     {
       "name": "regex",
       "scope": [
-        "string.regexp"
+        "string.regexp",
+        "string.regexp punctuation.definition.string"
       ],
       "settings": {
         "foreground": "#f29452"
@@ -730,6 +733,9 @@
         "variable.language.this",
         "variable.language.self",
         "variable.language.special.self",
+        "variable.language.special.cls",
+        "variable.parameter.function.language.special.self",
+        "variable.parameter.function.language.special.cls",
         "variable.language.super"
       ],
       "settings": {
@@ -857,34 +863,6 @@
       ],
       "settings": {
         "foreground": "#e7eaf1"
-      }
-    },
-    {
-      "name": "String quotes",
-      "scope": [
-        "punctuation.definition.string"
-      ],
-      "settings": {
-        "foreground": "#f7c29c"
-      }
-    },
-    {
-      "name": "Comment markers",
-      "scope": [
-        "punctuation.definition.comment"
-      ],
-      "settings": {
-        "foreground": "#9eadc7",
-        "fontStyle": "italic"
-      }
-    },
-    {
-      "name": "Regex delimiters",
-      "scope": [
-        "string.regexp punctuation.definition.string"
-      ],
-      "settings": {
-        "foreground": "#f29452"
       }
     },
     {
@@ -1049,6 +1027,14 @@
     "parameter": {
       "fontStyle": "italic",
       "foreground": "#b3ddf1"
+    },
+    "selfParameter": {
+      "fontStyle": "italic",
+      "foreground": "#fbba00"
+    },
+    "clsParameter": {
+      "fontStyle": "italic",
+      "foreground": "#fbba00"
     },
     "variable": {
       "fontStyle": "",

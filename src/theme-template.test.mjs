@@ -267,6 +267,13 @@ test("semantic token types carry colour and an explicit font style", () => {
     fontStyle: "",
     foreground: syntax.parameter,
   });
+  // Pylance's self and cls match lang_var, not parameter.
+  for (const type of ["selfParameter", "clsParameter"])
+    assert.deepEqual(
+      sem[type],
+      { fontStyle: "italic", foreground: syntax.keyword },
+      type,
+    );
   assert.equal(sem.operator.foreground, text.fg_muted);
   assert.equal(sem.variable.foreground, text.fg);
   for (const type of Object.keys(tokens.semantic_token_recommendations.types))
@@ -353,15 +360,20 @@ test("fenced code blocks do not tint the embedded language", () => {
 });
 
 test("string quotes and comment markers match what they delimit", () => {
-  assert.deepEqual(findRule("String quotes"), { foreground: syntax.string });
-  assert.deepEqual(findRule("Comment markers"), {
+  // The delimiter scopes sit in the slot of what they delimit.
+  const slotOf = (scope) =>
+    theme.tokenColors.find((r) => r.scope.includes(scope));
+  assert.equal(slotOf("punctuation.definition.string")?.name, "string");
+  assert.equal(slotOf("punctuation.definition.comment")?.name, "comment");
+  assert.deepEqual(findRule("string"), { foreground: syntax.string });
+  assert.deepEqual(findRule("comment"), {
     foreground: syntax.comment,
     fontStyle: "italic",
   });
 });
 
 test("delimiters of strings that are not string-coloured follow their string", () => {
-  // The deeper selector outranks the bare "String quotes" rule.
+  // The deeper selector outranks the string slot's bare delimiter scope.
   assert.ok(
     theme.tokenColors
       .find((r) => r.name === "Python docstring")
@@ -369,9 +381,9 @@ test("delimiters of strings that are not string-coloured follow their string", (
         "string.quoted.docstring.multi punctuation.definition.string",
       ),
   );
-  const regex = theme.tokenColors.find((r) => r.name === "Regex delimiters");
-  assert.deepEqual(regex?.scope, [
-    "string.regexp punctuation.definition.string",
-  ]);
+  const regex = theme.tokenColors.find((r) => r.name === "regex");
+  assert.ok(
+    regex.scope.includes("string.regexp punctuation.definition.string"),
+  );
   assert.deepEqual(regex.settings, { foreground: syntax.regex });
 });
