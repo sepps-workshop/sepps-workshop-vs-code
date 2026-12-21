@@ -228,10 +228,6 @@ test("hand-written rules take their colour from foundation roles", () => {
   assert.equal(findRule("Diff inserted").foreground, semantic.success);
   assert.equal(findRule("Diff deleted").foreground, semantic.danger);
   assert.equal(findRule("Diff changed").foreground, semantic.info);
-  assert.deepEqual(findRule("Python docstring"), {
-    foreground: syntax.comment,
-    fontStyle: "italic",
-  });
 });
 
 test("YAML and JSON keys share the key slot", () => {
@@ -376,10 +372,8 @@ test("delimiters of strings that are not string-coloured follow their string", (
   // The deeper selector outranks the string slot's bare delimiter scope.
   assert.ok(
     theme.tokenColors
-      .find((r) => r.name === "Python docstring")
-      .scope.includes(
-        "string.quoted.docstring.multi punctuation.definition.string",
-      ),
+      .find((r) => r.name === "comment")
+      .scope.includes("string.quoted.docstring punctuation.definition.string"),
   );
   const regex = theme.tokenColors.find((r) => r.name === "regex");
   assert.ok(

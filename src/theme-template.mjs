@@ -85,16 +85,6 @@ function buildTokenColors(tokens) {
       color: "string",
       style: ["italic", "underline"],
     }),
-    // Docstrings read as comments here, so their quotes must not take the
-    // string slot's punctuation.definition.string.
-    rule(
-      "Python docstring",
-      [
-        "string.quoted.docstring.multi",
-        "string.quoted.docstring.multi punctuation.definition.string",
-      ],
-      { color: "comment", style: ["italic"] },
-    ),
     // The keyword slot covers the at-rule; its "@" would take punct.
     rule("At-rule marker", ["punctuation.definition.keyword"], "keyword"),
     rule(

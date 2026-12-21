@@ -6,9 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- Updated to `@sepps-workshop/design-system` 0.13.0.
+- Updated to `@sepps-workshop/design-system` 0.14.0.
 - Python `self` and `cls` take the keyword colour in italic everywhere, in signatures as in method bodies, with and without Pylance. Before, signatures showed them in the parameter colour, and Pylance did so in bodies too.
 - The colours of string quotes, comment markers and regex delimiters now come from the foundation instead of hand-written rules. They look the same as before.
+- Raw (`r"""…"""`) and single-quoted Python docstrings take the comment colour in italic, like triple-quoted ones. Before, they showed in the string colour.
 
 ## [0.5.1] - 2026-11-16
 

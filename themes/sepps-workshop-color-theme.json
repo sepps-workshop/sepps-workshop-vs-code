@@ -431,7 +431,9 @@
         "comment",
         "comment.line",
         "comment.block",
-        "punctuation.definition.comment"
+        "punctuation.definition.comment",
+        "string.quoted.docstring",
+        "string.quoted.docstring punctuation.definition.string"
       ],
       "settings": {
         "foreground": "#9eadc7",
@@ -903,17 +905,6 @@
       "settings": {
         "foreground": "#f7c29c",
         "fontStyle": "italic underline"
-      }
-    },
-    {
-      "name": "Python docstring",
-      "scope": [
-        "string.quoted.docstring.multi",
-        "string.quoted.docstring.multi punctuation.definition.string"
-      ],
-      "settings": {
-        "foreground": "#9eadc7",
-        "fontStyle": "italic"
       }
     },
     {
