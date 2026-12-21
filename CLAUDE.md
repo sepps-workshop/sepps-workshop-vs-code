@@ -6,9 +6,7 @@ VS Code colour-theme port of the [Sepp’s Workshop design system](https://githu
 
 | File                                                         | Purpose                                                                                 |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `build.mjs`                                                  | Reads foundation tokens, emits the theme JSON to `themes/` and copies `icon.png`        |
-| `.claudeignore`                                              | Paths Claude Code should skip when indexing (`node_modules/`, `themes/`, `*.vsix`)      |
-| `.claude/learnings.md`                                       | One-line corrections from past sessions; appended to, never rewritten                   |
+| `.claude/learnings.md`                                       | Corrections and preferences from past sessions; reviewed by `/auditing-config`          |
 | `.claude/settings.json`                                      | Permissions, secret-file guard, PostToolUse Prettier hook, env defaults                 |
 | `.claude/skills/release/SKILL.md`                            | `/release` skill: version bump → CHANGELOG → tag → push                                 |
 | `.claude/skills/sepps-workshop/SKILL.md`                     | Port-side skill: how to read foundation tokens; copied from the foundation's `handoff/` |
@@ -17,10 +15,16 @@ VS Code colour-theme port of the [Sepp’s Workshop design system](https://githu
 | `.github/workflows/claude.yml`                               | Responds to `@claude` mentions in issues, PRs, and review comments                      |
 | `.github/workflows/publish-to-visual-studio-marketplace.yml` | Publishes to VS Code Marketplace on `v*` tag push                                       |
 | `.gitignore`                                                 | Git ignore patterns                                                                     |
-| `package.json`                                               | VS Code extension manifest with one `contributes.themes` entry                          |
 | `.prettierignore`                                            | Paths Prettier must skip — generated `themes/`, `icon.png`                              |
-| `scripts/sync-config-table.sh`                               | Keeps this table in sync with the filesystem (called by pre-commit)                     |
 | `.vscodeignore`                                              | Paths `vsce package` should not bundle into the `.vsix`                                 |
+| `build.mjs`                                                  | Reads foundation tokens, emits the theme JSON to `themes/` and copies `icon.png`        |
+| `package.json`                                               | VS Code extension manifest with one `contributes.themes` entry                          |
+| `scripts/sync-config-table.sh`                               | Keeps this table in sync with the filesystem (called by pre-commit)                     |
+
+<!-- cc-config: key-config-excluded
+CLAUDE.md — hosts this table — 2026-12-21
+-->
+<!-- cc-config: last-optimize-run: 2026-12-21 cf26876ca24b2486d0ec6846904c249a52abb263 -->
 
 ## Commands
 
@@ -29,7 +33,7 @@ VS Code colour-theme port of the [Sepp’s Workshop design system](https://githu
 - `npm test` — template, contrast and manifest tests
 - `npm run format` — run Prettier on the project
 - `npm run package` — produce a `.vsix` (runs `build` first via `prepackage`)
-- F5 in VS Code — launch Extension Development Host to preview the theme live
+- F5 in VS Code — launch Extension Development Host to preview the theme live. It does not affect the Agents window, which uses its own profile with the installed theme; test that with the `.vsix`
 
 After cloning, run `git config core.hooksPath .githooks` to enable the pre-commit hook.
 
@@ -58,6 +62,7 @@ After cloning, run `git config core.hooksPath .githooks` to enable the pre-commi
 - **Content surfaces vs. chrome surfaces.** `surface.bg` for panes the user reads or edits (editor, active tab, peek editor, notebook, integrated terminal); `surface.bg_chrome` for panes that frame them (sidebar, activity bar, status bar, title bar, tab strip, panel). The panel's title row is the chrome strip that separates the terminal from the editor.
 - **`bg_soft` and `overlay.selected_item` carry `fg` and `fg_muted` only.** Rows or controls that show git, diagnostic or syntax colours take a darkening overlay (`hover`, `active`).
 - **The status bar stays on `bg_chrome`.** The accent is its top border. Debugging and error items use the danger fill with its white text; warning items use the warning fill.
+- **Judge a fill by its distance from the surfaces around it,** not only by the contrast of the text on it. A darkening wash (`hover`, `active`) vanishes on `bg` and `bg_chrome`; bubbles and cards take `bg_soft`.
 - **Never colour alone.** A state colour comes with a border, an underline, a position or a font style.
 - **Determinism.** Same tokens in, byte-identical theme out. `npm test` fails if `themes/` or `icon.png` is stale.
 - **Writing.** The product name is written "Sepp’s Workshop" with a typographic apostrophe, the company "sepp.med gmbh". Docs are English, exact where technical, no emoji.
