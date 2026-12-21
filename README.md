@@ -68,7 +68,7 @@ A setting the theme does not name keeps its VS Code default. These were left out
 
 ## Contributing
 
-Want to tinker? You need Node.js 20 or later.
+Want to tinker? You need Node.js 22 or later.
 
 ```bash
 npm install
